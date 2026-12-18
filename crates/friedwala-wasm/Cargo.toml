@@ -1,0 +1,13 @@
+[package]
+name = "friedwala-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "WebAssembly bindings for the Friedwala Durgapur landing page"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+friedwala-core = { path = "../friedwala-core" }
+wasm-bindgen = "0.2"
