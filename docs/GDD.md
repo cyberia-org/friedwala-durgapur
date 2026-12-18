@@ -1,2 +1,2 @@
-# Design Document
-Goal: single-page, mobile-first landing page for Friedwala Durgapur. Sections: hero, filterable menu with order estimate (Rust/WASM), about, visit (address + Maps link). Content is sample until confirmed.
+# Design Overview (GDD)
+Goal: a fast, mobile-first landing page that shows Friedwala Durgapur's listing details and a sample menu with an order estimate. See [SDD](SDD.md) for full design.

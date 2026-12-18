@@ -12,4 +12,4 @@ cargo test --workspace
 wasm-pack build crates/friedwala-wasm --release --target web --out-dir ../../web/pkg
 python3 -m http.server -d web
 ```
-Docs: [GDD](docs/GDD.md) · [SDLC](docs/SDLC.md) · [Agile sprints](docs/AGILE-SPRINTS.md) · [COCOMO II](docs/COCOMO-2000-REPORT.md)
+Docs: [SDD](docs/SDD.md) · [GDD](docs/GDD.md) · [SDLC](docs/SDLC.md) · [Agile sprints](docs/AGILE-SPRINTS.md) · [COCOMO II](docs/COCOMO-2000-REPORT.md)
