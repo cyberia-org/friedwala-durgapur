@@ -10,20 +10,72 @@ pub struct Item {
 }
 
 pub const MENU: &[Item] = &[
-    Item { id: 1, name: "Fried Chicken Bucket (6 pcs)", category: "Fried", price_inr: 399, veg: false },
-    Item { id: 2, name: "Crispy Chicken Strips", category: "Fried", price_inr: 179, veg: false },
-    Item { id: 3, name: "Chicken Popcorn", category: "Fried", price_inr: 149, veg: false },
-    Item { id: 4, name: "Crispy Veg Burger", category: "Burgers", price_inr: 99, veg: true },
-    Item { id: 5, name: "Zinger Chicken Burger", category: "Burgers", price_inr: 139, veg: false },
-    Item { id: 6, name: "Peri Peri Fries", category: "Sides", price_inr: 89, veg: true },
-    Item { id: 7, name: "Cheese Fingers", category: "Sides", price_inr: 119, veg: true },
-    Item { id: 8, name: "Cold Drink", category: "Drinks", price_inr: 40, veg: true },
+    Item {
+        id: 1,
+        name: "Fried Chicken Bucket (6 pcs)",
+        category: "Fried",
+        price_inr: 399,
+        veg: false,
+    },
+    Item {
+        id: 2,
+        name: "Crispy Chicken Strips",
+        category: "Fried",
+        price_inr: 179,
+        veg: false,
+    },
+    Item {
+        id: 3,
+        name: "Chicken Popcorn",
+        category: "Fried",
+        price_inr: 149,
+        veg: false,
+    },
+    Item {
+        id: 4,
+        name: "Crispy Veg Burger",
+        category: "Burgers",
+        price_inr: 99,
+        veg: true,
+    },
+    Item {
+        id: 5,
+        name: "Zinger Chicken Burger",
+        category: "Burgers",
+        price_inr: 139,
+        veg: false,
+    },
+    Item {
+        id: 6,
+        name: "Peri Peri Fries",
+        category: "Sides",
+        price_inr: 89,
+        veg: true,
+    },
+    Item {
+        id: 7,
+        name: "Cheese Fingers",
+        category: "Sides",
+        price_inr: 119,
+        veg: true,
+    },
+    Item {
+        id: 8,
+        name: "Cold Drink",
+        category: "Drinks",
+        price_inr: 40,
+        veg: true,
+    },
 ];
 
 /// Items in a category; "All" (or empty) returns everything.
 pub fn by_category(category: &str) -> Vec<&'static Item> {
     MENU.iter()
-        .filter(|i| category.is_empty() || category.eq_ignore_ascii_case("all") || i.category.eq_ignore_ascii_case(category))
+        .filter(|i| {
+            category.is_empty()
+                || category.eq_ignore_ascii_case("all")
+                || i.category.eq_ignore_ascii_case(category)
+        })
         .collect()
 }
 
@@ -48,7 +100,11 @@ pub fn menu_json(category: &str) -> String {
         .map(|i| {
             format!(
                 "{{\"id\":{},\"name\":\"{}\",\"category\":\"{}\",\"price\":{},\"veg\":{}}}",
-                i.id, esc(i.name), esc(i.category), i.price_inr, i.veg
+                i.id,
+                esc(i.name),
+                esc(i.category),
+                i.price_inr,
+                i.veg
             )
         })
         .collect();
@@ -63,7 +119,8 @@ pub const HOURS: &str = "12 PM - 10 PM";
 pub const PLUS_CODE: &str = "H89P+PM Durgapur, West Bengal";
 pub const RATING: &str = "5.0";
 
-pub const ADDRESS: &str = "Stall No.17, IQ City Residential Complex, Mohunbagan Ave, Durgapur, West Bengal 713206";
+pub const ADDRESS: &str =
+    "Stall No.17, IQ City Residential Complex, Mohunbagan Ave, Durgapur, West Bengal 713206";
 
 #[cfg(test)]
 mod tests {
@@ -87,7 +144,9 @@ mod tests {
     }
     #[test]
     fn ids_are_unique() {
-        for i in MENU { assert_eq!(MENU.iter().filter(|j| j.id == i.id).count(), 1); }
+        for i in MENU {
+            assert_eq!(MENU.iter().filter(|j| j.id == i.id).count(), 1);
+        }
     }
     #[test]
     fn json_shape() {
