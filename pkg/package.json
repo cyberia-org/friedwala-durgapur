@@ -1,0 +1,17 @@
+{
+  "name": "friedwala-wasm",
+  "type": "module",
+  "description": "WebAssembly bindings for the Friedwala Durgapur landing page",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "friedwala_wasm_bg.wasm",
+    "friedwala_wasm.js",
+    "friedwala_wasm.d.ts"
+  ],
+  "main": "friedwala_wasm.js",
+  "types": "friedwala_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
